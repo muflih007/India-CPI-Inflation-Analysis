@@ -1,26 +1,26 @@
-﻿Rank,CPI Category,Broader Bucket,Pearson Correlation (r),Sensitivity Strength
-1,Meat and fish,Food & Beverages,0.4746946593297589,Moderate Positive (Strongest)
-2,Oils and fats,Food & Beverages,0.3910930803106641,Moderate Positive (Strongest)
-3,Non-alcoholic beverages,Food & Beverages,0.16357492756924524,Weak Positive
-4,Footwear,Apparel & Footwear,0.13287105635888996,Weak Positive
-5,Fuel and light,Energy (Fuel & Light),0.11829643609954373,Weak Positive
-6,"Pan, tobacco and intoxicants","Pan, Tobacco & Intoxicants",0.10337223604590842,Weak Positive
-7,Recreation and amusement,Recreation & Personal Care,0.09068784429994614,Negligible / Uncorrelated
-8,Housing,Housing,0.08143434050244296,Negligible / Uncorrelated
-9,Food & Beverages (Bucket),Broader Bucket Aggregate,0.0704129073645505,Negligible / Uncorrelated
-10,General index,Headline Index,0.06637827322160783,Negligible / Uncorrelated
-11,"Prepared meals, snacks, sweets etc.",Food & Beverages,0.06411434771559503,Negligible / Uncorrelated
-12,Clothing,Apparel & Footwear,0.05863961571342696,Negligible / Uncorrelated
-13,Transport and communication,Transport & Communication,0.054454859974191853,Negligible / Uncorrelated
-14,Health,Healthcare,0.018721651328935274,Negligible / Uncorrelated
-15,Fruits,Food & Beverages,0.005183958350301975,Negligible / Uncorrelated
-16,Vegetables,Food & Beverages,-0.0014060974586798322,Negligible / Uncorrelated
-17,Personal care and effects,Recreation & Personal Care,-0.01997909118694922,Negligible / Uncorrelated
-18,Household goods and services,Household Goods & Services,-0.05454744243979763,Negligible / Uncorrelated
-19,Egg,Food & Beverages,-0.14289049272275894,Negligible / Uncorrelated
-20,Education,Education,-0.15835740165858392,Negligible / Uncorrelated
-21,Spices,Food & Beverages,-0.17773386238458222,Negligible / Uncorrelated
-22,Sugar and Confectionery,Food & Beverages,-0.18990515829171717,Negligible / Uncorrelated
-23,Pulses and products,Food & Beverages,-0.25385506130517066,Weak Inverse
-24,Cereals and products,Food & Beverages,-0.2902836987692555,Weak Inverse
-25,Milk and products,Food & Beverages,-0.31799663082535956,Weak Inverse
+﻿Rank,CPI Series,Broader Bucket,Pearson Correlation (r),Association Band,Paired Monthly Observations
+1,Meat and fish,Food & Beverages,0.3980746495377328,Moderate positive,28
+2,Oils and fats,Food & Beverages,0.38447150715087164,Moderate positive,28
+3,Non-alcoholic beverages,Food & Beverages,0.18738148292737586,Weak positive,28
+4,Footwear,Apparel & Footwear,0.17751094202587145,Weak positive,28
+5,"Pan, tobacco and intoxicants","Pan, Tobacco & Intoxicants",0.14809957813184013,Weak positive,28
+6,Housing,Housing,0.12627534750744876,Weak positive,28
+7,Fuel and light,Energy (Fuel & Light),0.1256972341136197,Weak positive,28
+8,Recreation and amusement,Recreation & Personal Care,0.12188551861572466,Weak positive,28
+9,Clothing,Apparel & Footwear,0.110473301424205,Weak positive,28
+10,"Prepared meals, snacks, sweets etc.",Food & Beverages,0.0853592561135844,Negligible,28
+11,General index,Headline Index,0.07925647518862937,Negligible,28
+12,Transport and communication,Transport & Communication,0.07646991708922464,Negligible,28
+13,Health,Healthcare,0.071230618080455,Negligible,28
+14,Food & Beverages (Bucket),Broader Bucket Aggregate,0.05193543770214328,Negligible,28
+15,Fruits,Food & Beverages,0.05125269380594473,Negligible,28
+16,Personal care and effects,Recreation & Personal Care,0.021266729389510138,Negligible,28
+17,Household goods and services,Household Goods & Services,0.005447717621053851,Negligible,28
+18,Vegetables,Food & Beverages,0.0014465367377474423,Negligible,28
+19,Education,Education,-0.1115140969686152,Weak inverse,28
+20,Spices,Food & Beverages,-0.17387405597653602,Weak inverse,28
+21,Egg,Food & Beverages,-0.18234373711008572,Weak inverse,28
+22,Sugar and Confectionery,Food & Beverages,-0.20696019510601513,Weak inverse,28
+23,Pulses and products,Food & Beverages,-0.24691591589843867,Weak inverse,28
+24,Milk and products,Food & Beverages,-0.27544097939495726,Weak inverse,28
+25,Cereals and products,Food & Beverages,-0.2840896154246813,Weak inverse,28

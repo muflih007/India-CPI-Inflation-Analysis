@@ -1,28 +1,39 @@
-# Sources and References
+# Sources and references
 
-## CPI data and methodology
+I have listed the sources used in the analysis and the references that help explain the CPI series. Where the original project files did not include a source URL or download date, I have said so rather than guessing.
 
-1. **National Statistical Office (NSO), MoSPI — May 2023 CPI Press Release (Base 2012=100).** Official release for Rural, Urban and Combined CPI and CFPI for May 2023 (provisional).  
+## CPI data
+
+1. **National Statistical Office (NSO), Ministry of Statistics and Programme Implementation (MoSPI) — May 2023 CPI press release, base 2012 = 100.** This release provides the official Rural, Urban and Combined CPI figures for May 2023 (provisional).  
    https://mospi.gov.in/sites/default/files/press_release/CPI_PR_12jun23.pdf
-2. **MoSPI — FAQs on Consumer Price Indices (CPI) for Rural, Urban and Combined.** Explains the CPI definition, 2012 base year, official weighted basket and official data-access routes.  
+2. **MoSPI — FAQs on Consumer Price Indices for Rural, Urban and Combined.** Useful background on the CPI, the 2012 base year, the official basket and data access.  
    https://mospi.gov.in/file_downloads/FAQ/FAQ-CC05072023.pdf
-3. **MoSPI — Consumer Price Index portal.** Official access route for CPI releases and historical data.  
+3. **MoSPI — Consumer Price Index portal.**  
    https://www.mospi.gov.in/
 
-## Crude-oil price reference
+The CPI CSV was supplied with the project. It contains NSO-style Rural, Urban and Rural + Urban fields. The exact URL and date on which that CSV was downloaded were not included in the supplied materials.
 
-4. **Petroleum Planning & Analysis Cell (PPAC), Ministry of Petroleum & Natural Gas — International Prices of Crude Oil (Indian Basket).** Official page for the Indian Basket series. This is a reference for source/benchmark validation; the exact series used in the workbook has not yet been confirmed to be the Indian Basket.  
+## Crude-oil price series used in the revised analysis
+
+4. **U.S. Energy Information Administration (EIA) — Europe Brent Spot Price FOB, monthly, dollars per barrel.** Series code: `RBRTE`. The January 2021–May 2023 monthly values are used to calculate Brent month-on-month changes. The correlations use 28 paired months from February 2021 to May 2023.  
+   https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=M&n=PET&s=RBRTE
+
+The original crude-oil values in the supplied workbook are still retained in a separate audit column. Their benchmark and provider were not identified, so they are not used for the revised correlations.
+
+5. **Petroleum Planning & Analysis Cell (PPAC), Ministry of Petroleum & Natural Gas — International Prices of Crude Oil (Indian Basket).** This is a useful official reference for the Indian Basket, but it is not the benchmark used in the revised analysis.  
    https://ppac.gov.in/index.php/prices/international-prices-of-crude-oil
 
-## Context references cited in the stakeholder presentation
+## Background reading mentioned in the presentation
 
-5. **Reserve Bank of India — Annual Report publications.**  
+6. **Reserve Bank of India — Annual Report publications.**  
    https://www.rbi.org.in/Scripts/AnnualReportPublications.aspx?Id=1373
-6. **Reserve Bank of India — Bulletin.**  
+7. **Reserve Bank of India — Bulletin.**  
    https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=23516
-7. **Government of India — Economic Survey chapter PDF linked from the presentation.**  
+8. **Government of India — Economic Survey chapter linked from the original presentation.**  
    https://www.indiabudget.gov.in/budget2024-25%28I%29/economicsurvey/doc/echapter.pdf
 
-## Source-use note
+## How these sources are used
 
-The CPI CSV was supplied with the project files and identifies NSO-style CPI sector and category fields. The exact downloadable source-file URL and download date were not included. The crude-oil price series is embedded in the workbook's analytical input table, but the benchmark/provider was not identified. Please add the exact source file and retrieval date when those details are confirmed.
+The MoSPI material provides official CPI context. The EIA Brent series is the oil benchmark used in the revised correlation. The RBI and Economic Survey publications are background reading only; the analysis does not use them to estimate the causes of inflation.
+
+The project reports correlation, not causation. It also keeps the custom category-share measure separate from official CPI weights and the custom food index separate from the official CFPI.

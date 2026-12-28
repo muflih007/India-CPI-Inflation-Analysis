@@ -1,151 +1,138 @@
 # India CPI Inflation Analysis (2013–May 2023)
 
-An Excel-based analysis of India's Consumer Price Index (CPI), using Rural, Urban and Rural + Urban series to explore basket composition, annual inflation patterns, food-price movements, COVID-era changes and monthly co-movement between crude-oil prices and CPI categories.
+I used India's Consumer Price Index (CPI) data to look at how index levels changed across Rural, Urban and Rural + Urban series between January 2013 and May 2023. The work is built in Excel and brings together five questions on category patterns, annual-average changes, food prices, the COVID period and crude-oil movements.
 
-> **Important interpretation note:** The workbook builds a custom equal-weighted model from granular CPI index series. Its category-share percentages are *modelled shares of summed index values*, not official CPI expenditure weights and not official weighted contributions to headline inflation. The results should be interpreted as exploratory analysis, not as a substitute for the official CPI methodology.
+The aim was to go beyond making charts. I wanted to check what the data was showing, understand where the comparisons needed care, and turn the results into clear takeaways.
 
-## Project at a glance
+> **A note on the calculations:** Some measures in this project are custom analytical measures. The category shares are shares of summed granular index values, not official CPI expenditure weights or contributions to headline inflation. The Food & Beverages series is an equal-item average of 12 CPI series; it is not the official Consumer Food Price Index (CFPI).
 
-| Item | Description |
+## Contents
+
+- [At a glance](#at-a-glance)
+- [Project files](#project-files)
+- [What I wanted to find out](#what-i-wanted-to-find-out)
+- [What stood out](#what-stood-out)
+- [How I would use these findings](#how-i-would-use-these-findings)
+- [How I worked through the data](#how-i-worked-through-the-data)
+- [My contribution](#my-contribution)
+- [Author](#author)
+- [Repository structure](#repository-structure)
+- [Sources](#sources)
+- [Limitations](#limitations-to-keep-in-mind)
+
+## At a glance
+
+| Item | Details |
 |---|---|
-| Domain | Economic and inflation analysis |
+| Topic | India CPI and price-index movements |
 | Main tool | Microsoft Excel |
 | CPI series | Rural, Urban and Rural + Urban |
 | CPI base | 2012 = 100 |
-| CPI observation window | January 2013 – May 2023 |
-| Source CSV | 372 records × 30 columns |
-| Cleaned analytical model | 375 sector-month rows × 38 columns |
-| Business questions | 5 |
-| Main outputs | Excel model, dashboard screenshots, stakeholder presentation, analysis-ready CSV extracts |
+| Period covered | January 2013 – May 2023 |
+| Original CSV | 372 records × 30 columns |
+| Cleaned model | 375 sector-month rows × 38 columns |
+| Questions explored | 5 |
+| Outputs | Excel workbook, dashboard charts, PowerPoint briefing, processed CSV files and project notes |
 
-## Business problem
+## Project files
 
-How did consumer price levels change across India from 2013 to May 2023, which broad groups and food sub-categories showed the largest movements, and how did inflation patterns differ across Rural and Urban series and around major shocks?
+- [Excel workbook and executive dashboard](workbook/India_CPI_Inflation_Analysis.xlsx)
+- [Six-slide PowerPoint presentation](presentation/India_CPI_Inflation_Presentation.pptx)
+- [Findings from the five questions](docs/ANALYTICAL_FINDINGS.md)
+- [How the analysis was done](docs/METHODOLOGY_AND_LIMITATIONS.md)
+- [Data dictionary](docs/DATA_DICTIONARY.md)
+- [Sources and references](docs/SOURCES.md)
+- [Validation notes](docs/VALIDATION_NOTES.md)
+- [Project review changelog](docs/PROJECT_REVIEW_CHANGELOG.md)
+- [Sources used](docs/SOURCES.md)
 
-The analysis was structured around five questions:
+The five chart images are also available in [`assets/dashboard/`](assets/dashboard/).
 
-1. How are granular CPI index values distributed across broader analytical buckets in the May 2023 Rural + Urban series?
-2. How did the annual-average General Index change year over year from 2017 onward?
-3. How did the modelled Food & Beverages bucket move from June 2022 to May 2023, and which food items had the largest index increases or decreases?
-4. How did average monthly index changes differ between the pre-COVID period and post-March-2020 periods?
-5. How were monthly crude-oil price changes correlated with monthly CPI category-index changes from February 2021 to May 2023?
+## What I wanted to find out
 
-## Executive findings
+I organised the analysis around five questions:
 
-### 1. Modelled May 2023 basket shares
+1. In May 2023, how were the granular CPI index values distributed across the broader categories used in this workbook?
+2. How did the annual-average Rural + Urban General Index change from 2017 onwards? For 2023, what does a fair January–May comparison show?
+3. How did the modelled Food & Beverages index move between June 2022 and May 2023, and which food items changed the most?
+4. How did average monthly index movements compare across the selected pre-COVID and post-onset periods?
+5. How closely did monthly changes in EIA's Europe Brent crude-oil price series move with monthly changes in the CPI categories?
 
-The workbook maps 23 granular CPI index series into 10 broader buckets, excludes aggregate/subtotal fields to avoid double counting, and calculates each bucket's share of the total sum of included index values.
+## What stood out
 
-| Broader bucket | Modelled share |
-|---|---:|
-| Food & Beverages | 51.73% |
-| Apparel & Footwear | 8.92% |
-| Recreation & Personal Care | 8.66% |
-| Pan, Tobacco & Intoxicants | 4.89% |
-| Healthcare | 4.51% |
-| Energy (Fuel & Light) | 4.44% |
-| Education | 4.31% |
-| Housing | 4.27% |
-| Household Goods & Services | 4.26% |
-| Transport & Communication | 4.01% |
+### 1. Food & Beverages is the largest category in the model
 
-Food & Beverages is the largest modelled bucket, in part because it contains 12 granular items. This is a feature of the custom item-level aggregation and must not be described as the official expenditure weight or inflation contribution of food.
+For May 2023, Food & Beverages accounts for **51.73%** of the summed index values across the 23 granular series included in the custom model. Apparel & Footwear is next at 8.92%, followed by Recreation & Personal Care at 8.66%.
 
-![May 2023 modelled CPI basket shares](assets/dashboard/q1_cpi_basket_share.webp)
+Food has 12 granular series in the model, while most of the other categories have one or two. So this percentage is affected by how many items are grouped together. It should not be read as food's official share of household spending or its contribution to CPI inflation.
 
-### 2. Annual-average headline CPI trend
+![Modelled share of summed granular CPI index values](assets/dashboard/q1_cpi_basket_share.webp)
 
-The annual rate below is calculated as the year-over-year change in the *calendar-year average* Rural + Urban General Index.
+### 2. The highest full-year average change was in 2022
 
-| Calendar year | Change in annual-average General Index |
-|---|---:|
-| 2017 | 3.33% |
-| 2018 | 3.95% |
-| 2019 | 3.72% |
-| 2020 | 6.19% |
-| 2021 | 5.63% |
-| 2022 | 6.62% |
+The annual-average change in the Rural + Urban General Index reached **6.62% in 2022**. It was 6.19% in 2020 and 5.63% in 2021.
 
-The highest annual-average change in this series was 6.62% in 2022. The workbook also reports 3.18% for January–May 2023, but this compares a five-month 2023 average with the full-year 2022 average and is not a like-for-like year-over-year comparison. A separate like-for-like check using January–May 2023 versus January–May 2022 gives **5.56% for Rural + Urban** (Rural 5.60%; Urban 5.51%). See [validation notes](docs/VALIDATION_NOTES.md).
+For 2023, I compared January–May 2023 with the same five months in 2022. That gives **5.56%**. This is a fairer comparison than comparing five months of 2023 with the full year of 2022. The original 3.18% calculation is retained in the workbook for reference, but it is not used as the 2023 headline figure.
 
-![Annual CPI inflation trend](assets/dashboard/q2_annual_inflation.webp)
+![Annual-average CPI index change](assets/dashboard/q2_annual_inflation.webp)
 
-### 3. Food-price movement, June 2022–May 2023
+### 3. The modelled food index increased by 3.01% over the 12 months
 
-| Measure | Result |
-|---|---:|
-| May 2022 modelled Food & Beverages bucket index | 172.13 |
-| May 2023 modelled Food & Beverages bucket index | 177.32 |
-| 12-month index increase | 5.18 points |
-| 12-month percentage increase | 3.01% |
-| Highest monthly change | June 2022: +1.04% |
-| Lowest monthly change | February 2023: −0.66% |
+The custom Food & Beverages index moved from 172.13 in May 2022 to 177.32 in May 2023, an increase of **3.01%** or 5.18 index points.
 
-Largest individual food-category index movements between May 2022 and May 2023:
+Spices had the largest positive item-level change (+33.1 points), followed by cereals and products (+19.6). Oils and fats fell by 32.4 points, while vegetables fell by 13.9 points.
 
-| Food category | Index-point change | Percentage change |
-|---|---:|---:|
-| Spices | +33.1 | +17.90% |
-| Cereals and products | +19.6 | +12.72% |
-| Milk and products | +14.6 | +8.85% |
-| Prepared meals, snacks, sweets etc. | +11.7 | +6.41% |
-| Pulses and products | +10.9 | +6.62% |
-| Oils and fats | −32.4 | −16.01% |
-| Vegetables | −13.9 | −7.95% |
+These are movements in index levels. They are not weighted contributions to official food inflation.
 
-These are changes in individual index levels, not weighted contributions to official food inflation.
+![Modelled Food & Beverages index movement](assets/dashboard/q3_food_inflation.webp)
 
-![Food bucket monthly movement](assets/dashboard/q3_food_inflation.webp)
+### 4. The pre- and post-COVID patterns were different by category
 
-### 4. Pre-COVID and post-COVID monthly movement
+Healthcare's average monthly change moved from 0.34% in the pre-COVID period to 0.51% in the first post-onset year. Essential Services moved from 0.32% to 0.39%. Food moved in the other direction, from 0.67% to 0.57%.
 
-The workbook averages month-on-month changes over three windows. The pre-COVID window contains 13 observations (February 2019–February 2020), post-COVID Year 1 contains 12 (March 2020–February 2021), and the full post-onset window contains 22 (March 2020–December 2021).
+The comparison is descriptive. It does not isolate the effect of the pandemic, and April–May 2020 include partially imputed or imputed observations. I have kept those flags in the cleaned dataset so they are not mistaken for fully observed data.
 
-| Analytical bucket | Pre-COVID average MoM | Post-COVID Year 1 average MoM | Post-COVID through Dec 2021 average MoM |
-|---|---:|---:|---:|
-| Food & Beverages | 0.67% | 0.57% | 0.62% |
-| Healthcare | 0.34% | 0.51% | 0.54% |
-| Essential Services | 0.32% | 0.39% | 0.48% |
-| General Index | 0.51% | 0.41% | 0.50% |
+![Descriptive pre- and post-COVID comparison](assets/dashboard/q4_covid_impact.webp)
 
-Healthcare and Essential Services show higher average monthly changes in the post-COVID windows. Food and the headline General Index do not show the same pattern across all windows. April 2020 includes partial imputation in the workbook and May 2020 is flagged as imputed; the COVID-period results therefore require this data-quality caveat.
+### 5. Brent and some CPI categories moved together in this sample
 
-![Pre-COVID vs post-COVID comparison](assets/dashboard/q4_covid_impact.webp)
+I used the U.S. Energy Information Administration's Europe Brent Spot Price FOB monthly series (RBRTE) for the revised comparison. Across 28 paired monthly changes from February 2021 to May 2023, Meat and fish had the strongest positive correlation (**r = +0.398**), followed by Oils and fats (**r = +0.384**). The General Index correlation was +0.079.
 
-### 5. Crude-oil and CPI monthly-change correlation
+This tells us about co-movement in this particular sample. It does not show that crude oil caused the CPI movements or measure how much oil-price changes passed through to consumer prices.
 
-The workbook calculates Pearson correlation between monthly crude-oil price percentage changes and monthly CPI category-index percentage changes, using 28 paired monthly observations (February 2021–May 2023).
+![EIA Brent and Meat & Fish monthly changes](assets/dashboard/q5_crude_oil_meat_fish_correlation.png)
 
-| CPI series | Pearson correlation (r) |
-|---|---:|
-| Meat and fish | +0.475 |
-| Oils and fats | +0.391 |
-| Non-alcoholic beverages | +0.164 |
-| Footwear | +0.133 |
-| Fuel and light | +0.118 |
-| General Index | +0.066 |
+## How I would use these findings
 
-The correlations indicate co-movement in this sample; they do not establish that crude-oil movements caused CPI category changes. The original workbook's correlation ranking contains 25 rows, while the presentation says 24 series were tested. The exact crude-oil benchmark/provider is also not identified in the supplied workbook; confirm it before treating the price series as Brent, WTI or the Indian Basket.
+For a retailer or food business, the item-level food movements are a useful prompt to review supplier quotes, product mix and substitution options. For a business exposed to transport or energy costs, the Brent series can be monitored alongside its own fuel and freight costs. The COVID-period results also give a reason to review supplier concentration and stock-cover plans for essential goods.
 
-![Crude oil and meat & fish monthly movements](assets/dashboard/q5_crude_oil_meat_fish_correlation.png)
+These are starting points for business discussion, not forecasts or company-specific cost estimates. A business would need its own purchasing, sales and logistics data before making operational decisions.
 
-## Business takeaways and recommendations
+## How I worked through the data
 
-- **Monitor food sub-categories, not only the aggregate food index.** Spices, cereals and milk recorded the largest positive index movements in the period compared, while oils and fats and vegetables declined.
-- **Use scenario-based procurement and pricing plans.** Stress-test input, freight and energy assumptions rather than relying on one headline inflation number.
-- **Plan continuity for healthcare and essential-service supply chains.** The model shows higher average monthly index changes for these buckets after March 2020; the imputed observations should be considered when using this result.
-- **Track Rural and Urban series separately.** The workbook's annual-average comparison shows different rates by sector in several years; see the detailed findings.
-- **Improve the analytical model before making policy or causal claims.** Use official CPI weights for official contribution analysis, verify the crude-oil source, and test lagged relationships or multivariable models before interpreting oil-price pass-through.
+1. Loaded and checked the CPI source file, including its sector, year, month and index columns.
+2. Built a complete monthly grid for Rural, Urban and Rural + Urban, while keeping a flag for imputed observations.
+3. Grouped the granular CPI series into broader categories and left subtotal fields out of the custom calculations to avoid double counting.
+4. Calculated annual-average changes, the matched January–May 2023 comparison, monthly food-index changes and item-level movements.
+5. Added the EIA Brent monthly series, calculated its month-on-month changes and compared them with CPI category changes using Pearson correlation.
+6. Put the results into an Excel dashboard and a short presentation, with notes explaining where the analysis has limitations.
 
-## Methodology summary
+The workbook contains the calculations. The [methodology notes](docs/METHODOLOGY_AND_LIMITATIONS.md) explain the formulas and assumptions in more detail.
 
-1. Load the All-India CPI dataset containing sector, year, month and item/group index fields.
-2. Create a complete monthly grid for Rural, Urban and Rural + Urban and flag imputed or partially imputed records.
-3. Map granular series into 10 broader analytical buckets; exclude subtotal/aggregate fields to prevent double counting.
-4. Calculate annual-average index changes, monthly percentage changes, 12-month food-bucket movement and Pearson correlations.
-5. Present findings in an Executive Dashboard and a six-slide stakeholder briefing.
+## My contribution
 
-Formula definitions, assumptions and known limitations are documented in [Methodology & limitations](docs/METHODOLOGY_AND_LIMITATIONS.md). The source columns are listed in the [Data dictionary](docs/DATA_DICTIONARY.md).
+I prepared the analysis from the supplied CPI data through to the final workbook and presentation. My work included checking the source structure, building the cleaned monthly model, mapping the CPI categories, handling and flagging missing observations, calculating the five sets of results, creating the dashboard charts, and writing up the findings.
+
+For the crude-oil comparison, I used the EIA Europe Brent Spot Price FOB series and kept the original oil-price values in a separate audit column because their benchmark was not identified in the source workbook.
+
+## Author
+
+**Mohammed Muflih PM** — Data Analyst portfolio
+
+- Education: BBA with Computer Applications (2024)
+- GitHub: [muflih007](https://github.com/muflih007)
+
+This repository documents an individual portfolio analysis. It does not claim professional work experience or official CPI publication status.
 
 ## Repository structure
 
@@ -168,38 +155,32 @@ India-CPI-Inflation-Analysis/
 ├── presentation/
 │   └── India_CPI_Inflation_Presentation.pptx
 ├── assets/
-│   └── dashboard/                 # Q1–Q5 chart images
+│   └── dashboard/
 └── docs/
     ├── ANALYTICAL_FINDINGS.md
     ├── DATA_DICTIONARY.md
     ├── METHODOLOGY_AND_LIMITATIONS.md
     ├── SOURCES.md
-    └── VALIDATION_NOTES.md
+    ├── VALIDATION_NOTES.md
+    └── PROJECT_REVIEW_CHANGELOG.md
 ```
 
-## How to explore the project
+## Sources
 
-- Open `workbook/India_CPI_Inflation_Analysis.xlsx` to review the raw data, cleaned model, category mapping, five problem solutions and executive dashboard.
-- Open `presentation/India_CPI_Inflation_Presentation.pptx` for the stakeholder briefing.
-- Use `data/processed/` for analysis-ready tables extracted from the workbook.
-- Review `docs/` for the detailed findings, calculations, data dictionary and validation caveats.
+- **CPI:** The supplied CSV contains NSO-style Rural, Urban and Rural + Urban CPI fields. For official context, see the [MoSPI May 2023 CPI release](https://mospi.gov.in/sites/default/files/press_release/CPI_PR_12jun23.pdf) and [MoSPI CPI FAQs](https://mospi.gov.in/file_downloads/FAQ/FAQ-CC05072023.pdf). The exact download URL and date for the supplied CSV were not included with the file.
+- **Crude oil:** U.S. Energy Information Administration, [Europe Brent Spot Price FOB, monthly, USD per barrel (RBRTE)](https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=M&n=PET&s=RBRTE). This is the benchmark used in the revised correlation.
+- **Reference only:** The [PPAC Indian Basket crude-oil page](https://ppac.gov.in/index.php/prices/international-prices-of-crude-oil) is included as another official benchmark reference. The Indian Basket is not the oil series used in the revised calculation.
 
-## Data sources and references
+## Limitations to keep in mind
 
-- The CPI series is identified in the workbook as National Statistical Office (NSO) data. The official [MoSPI May 2023 CPI release (Base 2012=100)](https://mospi.gov.in/sites/default/files/press_release/CPI_PR_12jun23.pdf) is a reference for the period and official Rural, Urban and Combined release.
-- MoSPI's [CPI data-dissemination FAQ](https://mospi.gov.in/file_downloads/FAQ/FAQ-CC05072023.pdf) explains the CPI definition, base year, official item basket and access routes.
-- The presentation cites the [RBI Annual Report](https://www.rbi.org.in/Scripts/AnnualReportPublications.aspx?Id=1373), [RBI Bulletin](https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=23516) and [Economic Survey](https://www.indiabudget.gov.in/budget2024-25%28I%29/economicsurvey/doc/echapter.pdf) for contextual reading.
-- The exact provider and benchmark for the workbook's monthly crude-oil price series were not included in the supplied files. The [PPAC Indian Basket crude-oil page](https://ppac.gov.in/index.php/prices/international-prices-of-crude-oil) is an official reference for checking the Indian Basket series, but this project does **not** claim the embedded series is that benchmark until the source is confirmed.
-
-## Limitations
-
-- The modelled bucket shares are not official CPI weights or inflation contributions.
-- Some monthly observations are interpolated or partially imputed, including COVID-period observations.
-- The 2023 value shown in the original annual summary is not a like-for-like year-over-year comparison; a matched Jan–May check is provided separately.
-- The food-bucket model is a custom average of 12 granular food-related series and should not be labelled as the official Consumer Food Price Index (CFPI).
-- The crude-oil correlation is descriptive, has 28 monthly pairs, and does not establish causality or pass-through.
-- The correlation-series count and the precise crude-oil benchmark need confirmation.
+- The category shares are based on sums of granular index values, not official CPI weights or inflation contributions.
+- The Food & Beverages index is a custom average of 12 series, not the official CFPI.
+- Some observations are interpolated or partly imputed, especially around March 2014, April 2019 and April–May 2020.
+- The 2023 figure uses a matched five-month comparison. The original non-comparable 3.18% value is kept only for audit.
+- The Brent correlation uses 28 monthly pairs and describes association only; it does not establish causation or pass-through.
+- The workbook's May 2023 Rural + Urban General Index is 179.1, while the cited provisional MoSPI release reports 179.0. The exact source vintage still needs to be confirmed.
+- The exact download URL and retrieval date for the CPI CSV were not available in the supplied project files.
 
 ---
 
-*This repository documents an exploratory academic/portfolio project. It is not an official inflation estimate, policy recommendation or causal econometric study.*
+This is a portfolio analysis of public CPI data. It is not an official inflation estimate or a causal economic study.
